@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr. Balwi Shop – Premium Haarpflege</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --gold: #c9a84c;
+            --gold-light: #e0c070;
+            --dark: #111111;
+            --dark-mid: #1a1a1a;
+            --dark-card: #222222;
+            --text-light: #f5f5f5;
+            --text-muted: #999999;
+            --border: #333333;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: var(--dark);
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        /* HEADER */
+        header {
+            background-color: var(--dark-mid);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 18px 24px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 18px;
+            color: var(--dark);
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-text span:first-child {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--gold);
+            letter-spacing: 1px;
+        }
+
+        .logo-text span:last-child {
+            font-size: 11px;
+            color: var(--text-muted);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        nav {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-size: 14px;
+            letter-spacing: 0.5px;
+            transition: color 0.2s;
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--gold);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .cart-btn {
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            color: var(--dark);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            letter-spacing: 0.5px;
+            transition: opacity 0.2s;
+        }
+
+        .cart-btn:hover {
+            opacity: 0.85;
+        }
+
+        .cart-count {
+            background: var(--gold);
+            color: var(--dark);
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 6px;
+        }
+
+        /* HERO BANNER */
+        .hero {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1c1510 50%, #0a0a0a 100%);
+            border-bottom: 1px solid var(--border);
+            padding: 64px 24px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(201,168,76,0.08) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(201,168,76,0.15);
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            font-size: 11px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            padding: 6px 16px;
+            border-radius: 2px;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            margin-bottom: 14px;
+            line-height: 1.2;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(90deg, var(--gold), var(--gold-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            font-size: 16px;
+            max-width: 520px;
+            margin: 0 auto 32px;
+        }
+
+        .hero-cta {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 14px;
+            letter-spacing: 1px;
+            padding: 14px 36px;
+            border-radius: 4px;
+            transition: opacity 0.2s, transform 0.2s;
+        }
+
+        .hero-cta:hover {
+            opacity: 0.85;
+            transform: translateY(-1px);
+        }
+
+        /* FILTER BAR */
+        .filter-bar {
+            max-width: 1200px;
+            margin: 40px auto 0;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .filter-tabs {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .filter-tab {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            padding: 8px 18px;
+            border-radius: 4px;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .filter-tab:hover, .filter-tab.active {
+            border-color: var(--gold);
+            color: var(--gold);
+            background: rgba(201,168,76,0.08);
+        }
+
+        .sort-select {
+            background: var(--dark-card);
+            border: 1px solid var(--border);
+            color: var(--text-light);
+            padding: 8px 14px;
+            border-radius: 4px;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .sort-select:focus {
+            outline: 1px solid var(--gold);
+        }
+
+        /* PRODUCT GRID */
+        .shop-section {
+            max-width: 1200px;
+            margin: 32px auto 60px;
+            padding: 0 24px;
+        }
+
+        .section-title {
+            font-size: 13px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 24px;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 24px;
+        }
+
+        .product-card {
+            background: var(--dark-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            overflow: hidden;
+            transition: border-color 0.25s, transform 0.25s;
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            border-color: var(--gold);
+            transform: translateY(-4px);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 220px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-image svg {
+            width: 90px;
+            height: 90px;
+            opacity: 0.85;
+        }
+
+        .badge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            padding: 4px 10px;
+            border-radius: 2px;
+        }
+
+        .badge-new {
+            background: var(--gold);
+            color: var(--dark);
+        }
+
+        .badge-sale {
+            background: #c0392b;
+            color: #fff;
+        }
+
+        .badge-bestseller {
+            background: #27ae60;
+            color: #fff;
+        }
+
+        .product-info {
+            padding: 18px 20px 20px;
+        }
+
+        .product-category {
+            font-size: 11px;
+            color: var(--gold);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+
+        .product-name {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--text-light);
+        }
+
+        .product-desc {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 16px;
+            line-height: 1.5;
+        }
+
+        .product-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .price {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .price-current {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--gold);
+        }
+
+        .price-old {
+            font-size: 13px;
+            color: var(--text-muted);
+            text-decoration: line-through;
+        }
+
+        .add-btn {
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            border: none;
+            color: var(--dark);
+            font-weight: 700;
+            font-size: 13px;
+            padding: 10px 18px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: opacity 0.2s, transform 0.2s;
+            letter-spacing: 0.5px;
+        }
+
+        .add-btn:hover {
+            opacity: 0.85;
+            transform: scale(1.03);
+        }
+
+        /* STAR RATING */
+        .stars {
+            color: var(--gold);
+            font-size: 13px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .stars span {
+            color: var(--text-muted);
+            font-size: 12px;
+        }
+
+        /* BENEFITS STRIP */
+        .benefits {
+            background: var(--dark-mid);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            padding: 28px 24px;
+        }
+
+        .benefits-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            text-align: center;
+        }
+
+        .benefit-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .benefit-icon {
+            font-size: 28px;
+        }
+
+        .benefit-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--gold);
+        }
+
+        .benefit-text {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        /* FOOTER */
+        footer {
+            background: var(--dark-mid);
+            border-top: 1px solid var(--border);
+            padding: 48px 24px 24px;
+        }
+
+        .footer-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-brand p {
+            color: var(--text-muted);
+            font-size: 13px;
+            margin-top: 12px;
+            line-height: 1.7;
+        }
+
+        .footer-col h4 {
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 16px;
+        }
+
+        .footer-col a {
+            display: block;
+            text-decoration: none;
+            color: var(--text-muted);
+            font-size: 13px;
+            margin-bottom: 10px;
+            transition: color 0.2s;
+        }
+
+        .footer-col a:hover {
+            color: var(--text-light);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid var(--border);
+            padding-top: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-bottom p {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 28px; }
+            nav { display: none; }
+            .footer-inner { grid-template-columns: 1fr 1fr; }
+            .filter-bar { flex-direction: column; align-items: flex-start; }
+        }
+
+        @media (max-width: 480px) {
+            .footer-inner { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+    <div class="header-top">
+        <a href="#" class="logo">
+            <div class="logo-icon">B</div>
+            <div class="logo-text">
+                <span>Dr. Balwi</span>
+                <span>Premium Care</span>
+            </div>
+        </a>
+        <nav>
+            <a href="#">Start</a>
+            <a href="#" class="active">Shop</a>
+            <a href="#">Haartransplantation</a>
+            <a href="#">Behandlungen</a>
+            <a href="#">Blog</a>
+            <a href="#">Kontakt</a>
+        </nav>
+        <div class="header-actions">
+            <button class="cart-btn">
+                Warenkorb
+                <span class="cart-count" id="cartCount">0</span>
+            </button>
+        </div>
+    </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-badge">Offizieller Online-Shop</div>
+    <h1>Premium <span>Haarpflege</span><br>von Experten</h1>
+    <p>Klinisch entwickelte Produkte für gesundes, starkes Haar – empfohlen von Dr. Balwi und seinem medizinischen Team.</p>
+    <a href="#products" class="hero-cta">Jetzt entdecken</a>
+</section>
+
+<!-- BENEFITS STRIP -->
+<div class="benefits">
+    <div class="benefits-inner">
+        <div class="benefit-item">
+            <div class="benefit-icon">🚚</div>
+            <div class="benefit-title">Kostenloser Versand</div>
+            <div class="benefit-text">Ab 49 € innerhalb Deutschlands</div>
+        </div>
+        <div class="benefit-item">
+            <div class="benefit-icon">🔬</div>
+            <div class="benefit-title">Klinisch getestet</div>
+            <div class="benefit-text">Dermatologisch geprüfte Formeln</div>
+        </div>
+        <div class="benefit-item">
+            <div class="benefit-icon">🔄</div>
+            <div class="benefit-title">30 Tage Rückgabe</div>
+            <div class="benefit-text">Keine Fragen, volles Geld zurück</div>
+        </div>
+        <div class="benefit-item">
+            <div class="benefit-icon">⭐</div>
+            <div class="benefit-title">Über 10.000 Kunden</div>
+            <div class="benefit-text">Vertrauen unserer Produkte täglich</div>
+        </div>
+    </div>
+</div>
+
+<!-- FILTER BAR -->
+<div class="filter-bar">
+    <div class="filter-tabs">
+        <button class="filter-tab active" onclick="filterProducts(this, 'all')">Alle Produkte</button>
+        <button class="filter-tab" onclick="filterProducts(this, 'shampoo')">Shampoos</button>
+        <button class="filter-tab" onclick="filterProducts(this, 'serum')">Seren</button>
+        <button class="filter-tab" onclick="filterProducts(this, 'supplement')">Nahrungsergänzung</button>
+        <button class="filter-tab" onclick="filterProducts(this, 'treatment')">Behandlungen</button>
+        <button class="filter-tab" onclick="filterProducts(this, 'set')">Sets</button>
+    </div>
+    <select class="sort-select" onchange="sortProducts(this.value)">
+        <option value="default">Sortieren nach</option>
+        <option value="price-asc">Preis aufsteigend</option>
+        <option value="price-desc">Preis absteigend</option>
+        <option value="rating">Beste Bewertung</option>
+    </select>
+</div>
+
+<!-- PRODUCTS -->
+<section class="shop-section" id="products">
+    <p class="section-title">Alle Produkte</p>
+    <div class="product-grid" id="productGrid">
+
+        <!-- Product 1 -->
+        <div class="product-card" data-category="shampoo">
+            <div class="product-image" style="background: linear-gradient(135deg, #1a1a2e, #16213e);">
+                <span class="badge badge-bestseller">Bestseller</span>
+                <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="30" y="10" width="40" height="70" rx="8" fill="#c9a84c" opacity="0.9"/>
+                    <rect x="38" y="5" width="24" height="12" rx="4" fill="#e0c070"/>
+                    <rect x="34" y="35" width="32" height="3" rx="1" fill="#111" opacity="0.4"/>
+                    <rect x="34" y="42" width="22" height="2" rx="1" fill="#111" opacity="0.3"/>
+                    <rect x="34" y="48" width="26" height="2" rx="1" fill="#111" opacity="0.3"/>
+                </svg>
+            </div>
+            <div class="product-info">
+                <div class="product-category">Shampoo</div>
+                <div class="product-name">Haarwachstum Shampoo Pro</div>
+                <div class="stars">★★★★★ <span>(248)</span></div>
+                <div class="product-desc">Mit Biotin & Keratin – stärkt das Haar von der Wurzel und fördert sichtbares Wachstum.</div>
+                <div class="product-footer">
+                    <div class="price">
+                        <span class="price-current">34,90 €</span>
+                    </div>
+                    <button class="add-btn" onclick="addToCart()">+ Kaufen</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Product 2 -->
+        <div class="product-card" data-category="serum">
+            <div class="product-image" style="background: linear-gradient(135deg, #0d1b0d, #1a3a1a);">
+                <span class="badge badge-new">Neu</span>
+                <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="40" y="8" width="20" height="72" rx="6" fill="#c9a84c" opacity="0.9"/>
+                    <rect x="43" y="3" width="14" height="10" rx="3" fill="#e0c070"/>
+                    <circle cx="50" cy="55" r="10" fill="#111" opacity="0.2"/>
+                    <rect x="44" y="30" width="12" height="2" rx="1" fill="#111" opacity="0.4"/>
+                </svg>
+            </div>
+            <div class="product-info">
+                <div class="product-category">Serum</div>
+                <div class="product-name">Anti-Haarausfall Serum</div>
+                <div class="stars">★★★★★ <span>(189)</span></div>
+                <div class="product-desc">Konzentriertes Serum mit Minoxidil-Komplex. Stoppt Haarausfall und reaktiviert schlafende Follikel.</div>
+                <div class="product-footer">
+                    <div class="price">
+                        <span class="price-current">49,90 €</span>
+                        <span class="price-old">64,90 €</span>
+                    </div>
+                    <button class="add-btn" onclick="addToCart()">+ Kaufen</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Product 3 -->
+        <div class="product-card" data-category="supplement">
+            <div class="product-image" style="background: linear-gradient(135deg, #1a1000, #2a1e00);">
+                <span class="badge badge-sale">–20%</span>
+                <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="25" y="25" width="50" height="55" rx="10" fill="#c9a84c" opacity="0.9"/>
+                    <rect x="35" y="18" width="30" height="14" rx="4" fill="#e0c070"/>
+                    <circle cx="50" cy="52" r="12" fill="#111" opacity="0.15"/>
+                    <rect x="33" y="47" width="8" height="8" rx="2" fill="#111" opacity="0.3"/>
+                    <rect x="45" y="47" width="8" height="8" rx="2" fill="#111" opacity="0.3"/>
+                    <rect x="57" y="47" width="8" height="8" rx="2" fill="#111" opacity="0.3"/>
+                </svg>
+            </div>
+            <div class="product-info">
+                <div class="product-category">Nahrungsergänzung</div>
+                <div class="product-name">HairVital Kapseln 90er</div>
+                <div class="stars">★★★★☆ <span>(312)</span></div>
+                <div class="product-desc">3-Monats-Kur mit Biotin, Zink, Selen & Vitamin B-Komplex für optimales Haarwachstum.</div>
+                <div class="product-footer">
+                    <div class="price">
+                        <span class="price-current">39,90 €</span>
+                        <span class="price-old">49,90 €</span>
+                    </div>
+                    <button class="add-btn" onclick="addToCart()">+ Kaufen</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Product 4 -->
+        <div class="product-card" data-category="treatment">
+            <div class="product-image" style="background: linear-gradient(135deg, #0d0d1a, #1a1a2e);">
+                <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <ellipse cx="50" cy="60" rx="22" ry="28" fill="#c9a84c" opacity="0.9"/>
+                    <ellipse cx="50" cy="45" rx="12" ry="18" fill="#e0c070" opacity="0.9"/>
+                    <circle cx="50" cy="32" r="6" fill="#c9a84c"/>
+                    <rect x="47" y="55" width="6" height="14" rx="3" fill="#111" opacity="0.3"/>
+                </svg>
+            </div>
+            <div class="product-info">
+                <div class="product-category">Behandlung</div>
+                <div class="product-name">Kopfhaut Pflegekur</div>
+                <div class="stars">★★★★★ <span>(97)</span></div>
+                <div class="product-desc">Intensive Tiefenpflege-Maske für die Kopfhaut. Beruhigt Reizungen und stärkt die Haarstruktur.</div>
+                <div class="product-footer">
+                    <div class="price">
+                        <span class="price-current">28,90 €</span>
+                    </div>
+                    <button class="add-btn" onclick="addToCart()">+ Kaufen</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Product 5 -->
+        <div class="product-card" data-category="shampoo">
+            <div class="product-image" style="background: linear-gradient(135deg, #1a0d0d, #2e1a1a);">
+                <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="28" y="15" width="44" height="65" rx="8" fill="#c9a84c" opacity="0.9"/>
+                    <rect x="36" y="9" width="28" height="13" rx="4" fill="#e0c070"/>
+                    <rect x="34" y="38" width="32" height="3" rx="1" fill="#111" opacity="0.4"/>
+                    <rect x="34" y="45" width="20" height="2" rx="1" fill="#111" opacity="0.3"/>
+                    <rect x="34" y="51" width="28" height="2" rx="1" fill="#111" opacity="0.3"/>
+                </svg>
+            </div>
+            <div class="product-info">
+                <div class="product-category">Shampoo</div>
+                <div class="product-name">Volumen Boost Shampoo</div>
+                <div class="stars">★★★★☆ <span>(143)</span></div>
+                <div class="product-desc">Verleiht feinem Haar sichtbares Volumen – mit Hyaluron und pflanzlichen Proteinen.</div>
+                <div class="product-footer">
+                    <div class="price">
+                        <span class="price-current">29,90 €</span>
+                    </div>
+                    <button class="add-btn" onclick="addToCart()">+ Kaufen</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Product 6 -->
+        <div class="product-card" data-category="set">
+            <div class="product-image" style="background: linear-gradient(135deg, #0d1a0d, #112211);">
+                <span class="badge badge-new">Set</span>
+                <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="18" y="20" width="28" height="55" rx="6" fill="#c9a84c" opacity="0.85"/>
+                    <rect x="54" y="25" width="28" height="50" rx="6" fill="#e0c070" opacity="0.85"/>
+                    <rect x="22" y="15" width="18" height="10" rx="3" fill="#e0c070"/>
+                    <rect x="58" y="19" width="18" height="10" rx="3" fill="#c9a84c"/>
+                </svg>
+            </div>
+            <div class="product-info">
+                <div class="product-category">Set</div>
+                <div class="product-name">Complete Hair Care Set</div>
+                <div class="stars">★★★★★ <span>(421)</span></div>
+                <div class="product-desc">Das perfekte Starter-Set: Shampoo + Serum + Kapseln – abgestimmt für maximale Ergebnisse.</div>
+                <div class="product-footer">
+                    <div class="price">
+                        <span class="price-current">99,90 €</span>
+                        <span class="price-old">134,70 €</span>
+                    </div>
+                    <button class="add-btn" onclick="addToCart()">+ Kaufen</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Product 7 -->
+        <div class="product-card" data-category="serum">
+            <div class="product-image" style="background: linear-gradient(135deg, #1a1a00, #2a2a0a);">
+                <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="38" y="10" width="24" height="68" rx="6" fill="#c9a84c" opacity="0.9"/>
+                    <rect x="42" y="5" width="16" height="10" rx="3" fill="#e0c070"/>
+                    <circle cx="50" cy="52" r="9" fill="#111" opacity="0.2"/>
+                    <rect x="43" y="32" width="14" height="2" rx="1" fill="#111" opacity="0.4"/>
+                    <rect x="43" y="38" width="10" height="2" rx="1" fill="#111" opacity="0.3"/>
+                </svg>
+            </div>
+            <div class="product-info">
+                <div class="product-category">Serum</div>
+                <div class="product-name">Bartpflege Wachstums-Serum</div>
+                <div class="stars">★★★★★ <span>(76)</span></div>
+                <div class="product-desc">Fördert dichtes Bartwachstum und pflegt die Haut darunter. Mit natürlichen Ölen und Biotin.</div>
+                <div class="product-footer">
+                    <div class="price">
+                        <span class="price-current">44,90 €</span>
+                    </div>
+                    <button class="add-btn" onclick="addToCart()">+ Kaufen</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Product 8 -->
+        <div class="product-card" data-category="supplement">
+            <div class="product-image" style="background: linear-gradient(135deg, #0a0a1a, #15152e);">
+                <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="28" y="30" width="44" height="48" rx="10" fill="#c9a84c" opacity="0.9"/>
+                    <rect x="38" y="22" width="24" height="14" rx="4" fill="#e0c070"/>
+                    <circle cx="50" cy="54" r="8" fill="#111" opacity="0.2"/>
+                    <rect x="34" y="50" width="32" height="2" rx="1" fill="#111" opacity="0.4"/>
+                    <rect x="34" y="56" width="24" height="2" rx="1" fill="#111" opacity="0.3"/>
+                </svg>
+            </div>
+            <div class="product-info">
+                <div class="product-category">Nahrungsergänzung</div>
+                <div class="product-name">Collagen Hair Complex</div>
+                <div class="stars">★★★★☆ <span>(195)</span></div>
+                <div class="product-desc">Marine-Kollagen mit Vitamin C – unterstützt die Haarstruktur von innen und verbessert die Elastizität.</div>
+                <div class="product-footer">
+                    <div class="price">
+                        <span class="price-current">54,90 €</span>
+                        <span class="price-old">69,90 €</span>
+                    </div>
+                    <button class="add-btn" onclick="addToCart()">+ Kaufen</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-inner">
+        <div class="footer-brand">
+            <div class="logo">
+                <div class="logo-icon">B</div>
+                <div class="logo-text">
+                    <span>Dr. Balwi</span>
+                    <span>Premium Care</span>
+                </div>
+            </div>
+            <p>Klinisch entwickelte Haarpflegeprodukte von einem der führenden Haartransplantations-Experten Europas.</p>
+        </div>
+        <div class="footer-col">
+            <h4>Shop</h4>
+            <a href="#">Shampoos</a>
+            <a href="#">Seren</a>
+            <a href="#">Nahrungsergänzung</a>
+            <a href="#">Sets & Bundles</a>
+        </div>
+        <div class="footer-col">
+            <h4>Unternehmen</h4>
+            <a href="#">Über Dr. Balwi</a>
+            <a href="#">Klinik</a>
+            <a href="#">Blog</a>
+            <a href="#">Presse</a>
+        </div>
+        <div class="footer-col">
+            <h4>Service</h4>
+            <a href="#">Mein Konto</a>
+            <a href="#">Versand & Rückgabe</a>
+            <a href="#">Kontakt</a>
+            <a href="#">Datenschutz</a>
+            <a href="#">Impressum</a>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>© 2024 Dr. Balwi Premium Care. Alle Rechte vorbehalten.</p>
+        <p>Made with ❤ for healthy hair</p>
+    </div>
+</footer>
+
+<script>
+    let cartCount = 0;
+
+    function addToCart() {
+        cartCount++;
+        document.getElementById('cartCount').textContent = cartCount;
+        const btn = event.currentTarget;
+        btn.textContent = '✓ Hinzugefügt';
+        btn.style.background = 'linear-gradient(135deg, #27ae60, #2ecc71)';
+        setTimeout(() => {
+            btn.textContent = '+ Kaufen';
+            btn.style.background = 'linear-gradient(135deg, #c9a84c, #e0c070)';
+        }, 1500);
+    }
+
+    function filterProducts(btn, category) {
+        document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+        btn.classList.add('active');
+        const cards = document.querySelectorAll('.product-card');
+        cards.forEach(card => {
+            if (category === 'all' || card.dataset.category === category) {
+                card.style.display = '';
+            } else {
+                card.style.display = 'none';
+            }
+        });
+    }
+
+    function sortProducts(value) {
+        const grid = document.getElementById('productGrid');
+        const cards = [...grid.querySelectorAll('.product-card')];
+        if (value === 'price-asc') {
+            cards.sort((a, b) => parseFloat(a.querySelector('.price-current').textContent) - parseFloat(b.querySelector('.price-current').textContent));
+        } else if (value === 'price-desc') {
+            cards.sort((a, b) => parseFloat(b.querySelector('.price-current').textContent) - parseFloat(a.querySelector('.price-current').textContent));
+        } else if (value === 'rating') {
+            cards.sort((a, b) => {
+                const ra = a.querySelectorAll('.stars ★').length;
+                const rb = b.querySelectorAll('.stars ★').length;
+                return rb - ra;
+            });
+        }
+        cards.forEach(c => grid.appendChild(c));
+    }
+</script>
+
+</body>
+</html>
